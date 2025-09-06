@@ -1,0 +1,54 @@
+data_config:
+  database_path: '/teamspace/studios/this_studio/Armand_Valentine/tout_sauf_csv'
+  splitting: [0.1, 0.1]
+  batch_size: 5
+  #debug_mode: False
+  debug_mode: False
+
+model_config:
+  sam_checkpoint: '/teamspace/studios/this_studio/Fine_tuning_SAM/Saved_models/woven-dream-109/train_saves/best_val.pth'
+  checkpoint_from_sam_registry: False
+  #sam_checkpoint: '/teamspace/studios/this_studio/Armand_Valentine/sam_vit_h_4b8939.pth'
+  #checkpoint_from_sam_registry: True
+  sam_version: "SAM_1"
+
+loss_config:
+  focal_loss:
+    gamma: 2
+    #alpha: 0.5
+    alpha: "Adaptive"
+    weight: 0.2
+  
+  dice_loss:
+    weight: 0.01
+    smooth: 1
+
+optimization_config:
+  optimizers_config:
+    optimizer:
+      type: 'AdamW'
+      config:
+        lr: 8.0e-4
+        betas: [0.9, 0.999]
+        weight_decay: 0.1
+  
+  schedulers_config:
+    scheduler:
+      type: 'StepLR'
+      config:
+        step_size: 60000
+        gamma: 0.1
+
+logging_config:
+  project_name: 'Fine_tuning_sam'
+  wandb_key: "37a895a97ce542880ecd3e83f2ead8e027b78158"
+
+saving_config:
+  saving_folder_path: '/teamspace/studios/this_studio/Fine_tuning_SAM/Saved_models'
+
+train_config:
+  max_epochs: 100
+
+
+
+
